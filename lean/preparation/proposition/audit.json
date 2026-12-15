@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "两项和五项均被接纳。素数平方 p² 的两项见证是 p²! 与 (p²−1)!，也因此进入 F₅。",
+      "clause": "arity",
+      "conclusion": "F₅ 的成员条件在半素数上恰好是存在两项至五项的表示。原刊 D₅=F₅∖F₄ 表示最少五项。",
+      "definitions": "印本第 341 页按集合基数至多 k 定义 F_k，第 342 页给出 D₁={1}。冻结式中的 hasRep 和 inFk 分别给下界与上界。",
+      "dependencies": "ErGr76 第 341 页 F_k、D_k 的定义及第 342 页 D₁={1} 和 Fact 2。冻结 Target.lean 第 6–13 行。",
+      "hypotheses": "半素数至少为 4。原刊唯一允许单项表示的整数是 1，因此在所计数的定义域内可从两项开始。",
+      "nonvacuity": "4=2² 有 4!·3!=144 的两项见证，归入分子和分母。",
+      "quantifiers": "先存在一个项数 j，再存在长为 j 的阶乘自变量序列。两个界约束同一个 j。",
+      "scope_and_credit": "阶乘类沿用 Erdős 与 Graham 的定义。此处省去的单项边界对半素数上的谓词和计数均无影响。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 1! 作为一个因子。0! 和重复自变量均不满足冻结条件，最后一项必须取到 m。",
+      "clause": "args",
+      "conclusion": "严格递增序列的最大自变量是 m。反过来，从符合原文条件的集合排序即得同类序列。",
+      "definitions": "将印本第 341 页非空集合 A⊆[1,m] 递增排序。StrictMono 使各 a_i 互异，最后一项等于 m。",
+      "dependencies": "ErGr76 第 338、341 页的 [1,m]、m(A) 和 max 定义。冻结稿第 13、35 行及 Target.lean 第 8–11 行。",
+      "hypotheses": "每个阶乘自变量至少是 1。项数至少为 2，故确有唯一指标 i.val+1=j。",
+      "nonvacuity": "以 4 为最大自变量的序列 (3,4) 同时满足正性、互异和最大项条件。",
+      "quantifiers": "固定 m 和 j 后存在函数 a，正性条件及末项条件对相应 Fin j 指标全称成立。",
+      "scope_and_credit": "这里核对 ErGr76 的平方阶乘乘积约定，后续论文的首段也采用正整数严格递增序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数根域含零，正的阶乘乘积排除 y=0 作为见证。平方根的正负不改变原式。",
+      "clause": "square",
+      "conclusion": "题面的完全平方等式与原刊的 m(A)=y² 及冻结 Lean 等式互相推出。",
+      "definitions": "Finset.univ.prod 让 Fin j 的每个指标恰好贡献一个阶乘。Nat.factorial 与右侧 y^2 都取自然数值。",
+      "dependencies": "ErGr76 第 338、341 页的 m(A) 与平方定义。冻结稿第 13、35 行，对应 Target.lean 第 12 行。",
+      "hypotheses": "阶乘乘积为正整数。取整数根的绝对值可得到自然数根，取自然数根也会给出整数根。",
+      "nonvacuity": "对 a=(3,4)，乘积是 144，y=12 见证同一自然数等式。",
+      "quantifiers": "同一序列的全体 j 项相乘后，存在一个平方根 y 满足该等式。",
+      "scope_and_credit": "平方判据来自 Erdős 与 Graham。KaTeX 的两语输出均将阶乘符号放在等号之前并保留等号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "4=2·2 和 6=2·3 均入基类。交换素因子不会新添一个被计整数。",
+      "clause": "semiprimes",
+      "conclusion": "素数平方与两个不同素数的乘积均属于所计基类，按乘积整数筛选。",
+      "definitions": "Nat.Prime p 与 Nat.Prime q 实现第 353 页的 products of two primes，p 与 q 均可随 m 变化。",
+      "dependencies": "ErGr76 第 353 页定理 3 证明后第二段。冻结稿第 13、35 行及 Target.lean 第 15 行。",
+      "hypotheses": "没有 p<q 或 p≠q 的条件。因 p、q 都是素数，乘积必为至少 4 的整数。",
+      "nonvacuity": "4 已使 n≥4 时分母为正。527=17·31 是属于 D₆ 的半素数实例。",
+      "quantifiers": "对每个候选整数 m 分别存在两个自然数素因子 p、q，且 m=pq。",
+      "scope_and_credit": "该候选采用印本按整数集合计数的口径。即使按有序素数对理解原句，每个非平方半素数恰有两种次序，平方项比例趋于零。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 n=4，两集合都含端点 4。n<4 时两集合为空，最终量词可把截点取在该范围之后。",
+      "clause": "count",
+      "conclusion": "第 342 页按不超过 n 的元素数计数。Lean 与两语题面对齐至同一上界，并按整数去重。",
+      "definitions": "Finset.Icc 1 n 给出 1≤m≤n。filter 后取 card，形成全体半素数和它与 F₅ 的交集的两个基数。",
+      "dependencies": "ErGr76 第 342 页 Theorem 2 前的计数约定、第 353 页猜想。冻结稿第 5、13、31、35 行及 Target.lean 第 14–18 行。",
+      "hypotheses": "两种筛选都要求 semiprime m。分子另需 inFk 5 m，分母不附加阶乘表示条件。",
+      "nonvacuity": "每个 n≥4 都有 S(n)≥1。按 [1,n] 列举只影响取值范围，与素因子交换无关。",
+      "quantifiers": "每个自然数截点 n 都使用同一个闭区间和各自固定的两个筛选谓词。",
+      "scope_and_credit": "分母覆盖全部半素数，包括第 346 页 Fact 7 所涵盖的小素因子半素数。冻结范围沿用原作者的半素数集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负数或 δ=0 无须满足。把严格界放宽为非严格界也得到同一极限，因为可先用 δ/2。",
+      "clause": "eventual",
+      "conclusion": "该顺序是非负比例 A(n)/S(n) 趋于零的最终估计，又等价于 D₆ 在半素数中的相对密度趋于一。",
+      "definitions": "最终条件采用自然数截点。N≤n 包含起始点 N，没有为每个 n 单独选 N。",
+      "dependencies": "ErGr76 第 353 页 It seems certain that almost all products of two primes do not belong to F₅. 对应冻结稿第 5、31 行和 Target.lean 第 16 行。",
+      "hypotheses": "δ 和 N 均为正数。考虑 A(n)/S(n) 时可将 N 提高到至少 4。",
+      "nonvacuity": "在 δ 很小时仍须对所有充分大的 n 成立。仅验证任意有限样本或无限子序列都无法给出该最终条件。",
+      "quantifiers": "全称 δ∈ℝ 后限制 0<δ，再取依赖 δ 的正整数 N，继而全称量化每个 n≥N。",
+      "scope_and_credit": "Erdős 与 Graham 的猜想使用对全体半素数的最终相对密度。Zeraoulia 第 3 节中的阈值按所选固定因子集合变化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分母包含素数平方，它们都进 F₂ 且数目至多 √n，渐近比例为零。严格不等式与正分母一并实现目标。",
+      "clause": "relative-density",
+      "conclusion": "A(n)=o(S(n))，其中 S(n) 的经典尺度是 n log log n / log n。否定式给出一个正 δ，使任意大截点仍有比例至少 δ。",
+      "definitions": "Lean 把两个自然数基数强制转换为实数再取乘积和严格比较。S(n) 是累积到 n 的半素数数目。",
+      "dependencies": "ErGr76 第 341–342 页、346 页 Fact 7、第 353 页半素数猜想及第 354 页首。冻结稿第 31 行和 Target.lean 第 16–18 行。",
+      "hypotheses": "从 n≥4 起 S(n)>0，故该不等式可除以 S(n)。半素数全属于 F₆，可用 D₆ 作补类。",
+      "nonvacuity": "第 346 页 Fact 7 的 2p 子族进入 F₅。第 353 页的 527 则在半素数总体内落到 D₆ 一侧。",
+      "quantifiers": "每个 δ>0 对应一个截点，此后每个 n 的交集计数都须小于 δ 倍同一 n 的半素数总数。",
+      "scope_and_credit": "第 354 页的 D₆(n)>cn 使用全部整数尺度。Zeraoulia 第 3 节定理 1.1 的超 n/log n 下界也尚未给出此半素数比例极限。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb201716a684368a8315884717c56ccca37a5c9842a1a8682248dae989f54f0d",
+  "repository": "lean4human/L4H-20261215-000423-233E-ErdosGrahamAlmostAllSemiprimesAvoidFiveFactorials",
+  "reviewer_operation": "site-review-OOlUkyuqn-l31qdGCfwyQ3-ifyL_T-2PNlK3FksbPo0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 353 页在定理 3 的证明之后直接提出全体半素数的相对密度猜想。第 341–342 页的定义与计数约定固定谓词和截点，F₁={1} 保证在半素数上允许一项与从两项起完全等价。由于从 n=4 起基数为正，冻结不等式与 A(n)/S(n)→0 双向等价，其否定严格对应存在正比例下界而在任意大的截点上反复出现的情形。合数均在 F₆，所以等价地问半素数中 D₆ 的比例是否趋于一。Fact 14 与第 354 页的全体整数线性下界拥有各自的结论。Zeraoulia v1.0 第 3 节只给固定因子结论和有限累加下界，管理投影保留为背景引文。",
+  "source_digest": "62da5abb4c358cc5a245edffb2d6c07502295732add17b371878e4c72efc7f4d",
+  "target_id": "proposition"
+}
