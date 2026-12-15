@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "15644b449e6c5954337f923540ef0fe624fc163d4cca219e705126dfcf1e30c1",
-      "source": {
-        "revision": "dfd1637ddb9910df5488832eeb882d06ea68b351",
-        "path": "README.md",
-        "sha256": "62da5abb4c358cc5a245edffb2d6c07502295732add17b371878e4c72efc7f4d",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "On products of factorials, printed p. 353, sentence on products of two primes after the proof of Theorem 3.",
-        "prior_credit": "Erdős and Graham proved the fixed-cofactor result for 13 and stated the same argument applies to larger fixed primes. Rafik Zeraoulia explains how to sum finitely many fixed cofactors to improve the lower bound for the six-factor class."
-      },
       "reading": {
         "en": {
           "statement": "Let $S(n)$ count the semiprimes up to $n$ and let $A(n)$ count those belonging to $F_5$. Is it true that for every real $\\delta>0$ there is a positive integer $N$ such that $A(n)<\\delta S(n)$ for every integer $n\\ge N$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什和格雷厄姆关于几乎所有半素数都无至多五项阶乘表示的猜想",
           "value": "该猜想检验半素数中有多大比例必须用六项。解答须比较整个半素数类的计数，并覆盖两个素因子都可以变化的范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "F₁={1} 与 semiprime 互斥。平方半素数 p² 属于 F₂ 并各计一次。n<4 时 S(n)=0，最终量词可将 N 提高到 4。",
+        "correspondence": {
+          "conclusion": "对每个正实数 δ，存在正整数 N，所有整数 n≥N 都有 A(n)<δS(n)。分子是 [1,n] 内半素数与 F₅ 的交集，分母是同区间的全体半素数。",
+          "correspondence": "用严格递增的 Fin j 序列与原文有限集合互换，平方根取绝对值，原文可以有单项的唯一边界 m=1 在半素数定义域之外。利用 S(n) 在 n≥4 时为正，交叉相乘与相对密度零双向等价。",
+          "definitions": "第 338、341–342 页的 m(A)、F_k、D_k 与累积计数惯例映射到 Target.lean 第 6–15 行的 hasRep、inFk、count 和 semiprime。",
+          "hypotheses": "阶乘自变量来自 [1,m] 并互异，最大元素为 m，目标允许两项至五项，平方根可取非负整数。两个素因子可以相等。",
+          "reviewer": "site-review-OOlUkyuqn-l31qdGCfwyQ3-ifyL_T-2PNlK3FksbPo0",
+          "scope": "评审对象是第 353 页半素数猜想。第 353 页 Fact 14、表 1 和第 354 页首全体整数下界用于核清相邻问题的边界。",
+          "source_statement": "ErGr76 印本第 353 页第二段，PDF 第 17 页，原句为 “It seems certain that almost all products of two primes do not belong to F₅.”"
+        },
+        "dependencies": "核读了冻结稿、固定 Lean 声明及同版管理投影。原刊使用第 338、341–342、346–347、352–354 页，索引是已固定的 E374 快照，后续引文使用 Zenodo 21615280 v1.0。Lean 文本和摘要已核，形式化有效性留给正式验收。",
+        "domains": "a_i、m、j、两素因子和计数截点在 Lean 为自然数。平方根的整数与自然数表述等价，比例阈值 δ 为实数。",
+        "evidence": {
+          "audit_sha256": "fd897bced1add7f57465c963e7a4adab9c194240a0d39e37039b963de8fb59ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb201716a684368a8315884717c56ccca37a5c9842a1a8682248dae989f54f0d"
+        },
+        "nonvacuity": "4 同时进入两种计数，527 进入分母和 D₆。Fact 7 含所有具有指定小素因子作为真因子的合数。固定因子族可以提供无穷多例子，结论仍量化所有充分大的 n 及整个半素数集合。",
+        "preparer": "site-publication-dfd1637ddb9910df5488832eeb882d06ea68b351",
+        "reviewer": "site-review-OOlUkyuqn-l31qdGCfwyQ3-ifyL_T-2PNlK3FksbPo0",
+        "source_sha256": "62da5abb4c358cc5a245edffb2d6c07502295732add17b371878e4c72efc7f4d",
+        "target_digest": "15644b449e6c5954337f923540ef0fe624fc163d4cca219e705126dfcf1e30c1"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "On products of factorials, printed p. 353, sentence on products of two primes after the proof of Theorem 3.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham proved the fixed-cofactor result for 13 and stated the same argument applies to larger fixed primes. Rafik Zeraoulia explains how to sum finitely many fixed cofactors to improve the lower bound for the six-factor class.",
+        "revision": "dfd1637ddb9910df5488832eeb882d06ea68b351",
+        "sha256": "62da5abb4c358cc5a245edffb2d6c07502295732add17b371878e4c72efc7f4d"
+      },
+      "state": "ready",
+      "target_digest": "15644b449e6c5954337f923540ef0fe624fc163d4cca219e705126dfcf1e30c1"
     }
   }
 }

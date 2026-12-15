@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for some $2\\le j\\le 5$",
+      "id": "arity",
+      "lean_fragment": "  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let inFk (k m : ℕ) : Prop := ∃ j : ℕ, j ≤ k ∧ hasRep m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive integers $1\\le a_1<\\cdots<a_j=m$",
+      "id": "args",
+      "lean_fragment": "      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an integer $y\\ge 0$ with $\\prod_{i=1}^{j}a_i!=y^2$",
+      "id": "square",
+      "lean_fragment": "        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "半素数是能写成 $m=pq$ 的整数，其中 $p,q$ 是素数，允许相等。",
+      "id": "semiprimes",
+      "lean_fragment": "  let semiprime (m : ℕ) : Prop := ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ m = p * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S(n)$ count the semiprimes up to $n$ and let $A(n)$ count those belonging to $F_5$.",
+      "id": "count",
+      "lean_fragment": "  let count (P : ℕ → Prop) (n : ℕ) : ℕ := ((Finset.Icc 1 n).filter P).card\n  let semiprime (m : ℕ) : Prop := ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ m = p * q\n  exact ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (count (fun m => semiprime m ∧ inFk 5 m) n : ℝ) <\n      δ * (count semiprime n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $\\delta>0$ there is a positive integer $N$",
+      "id": "eventual",
+      "lean_fragment": "  exact ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "所有整数 $n\\ge N$ 都满足 $A(n)<\\delta S(n)$",
+      "id": "relative-density",
+      "lean_fragment": "  exact ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (count (fun m => semiprime m ∧ inFk 5 m) n : ℝ) <\n      δ * (count semiprime n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfd1637ddb9910df5488832eeb882d06ea68b351",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement expresses the conjecture as an eventual inequality between two finite counts, with positive distinct factorial arguments and prime squares included in the semiprime population.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the conjecture on printed page 353 in 1976. Theorem 3 treats the fixed prime 13, and their following remark extends the argument to larger fixed primes. Rafik Zeraoulia summed finitely many fixed-cofactor families to strengthen the lower bound for the six-factor class.",
+      "motivation": "Ask how often a square product ending at a semiprime factorial requires all six available factors. Measure frequency relative to all semiprimes up to the same cutoff.",
+      "statement": "Let $S(n)$ count the semiprimes up to $n$ and let $A(n)$ count those belonging to $F_5$. Is it true that for every real $\\delta>0$ there is a positive integer $N$ such that $A(n)<\\delta S(n)$ for every integer $n\\ge N$?",
+      "title": "Erdős and Graham’s conjecture that almost all semiprimes avoid representations with at most five factorials"
+    },
+    "zh": {
+      "contribution": "冻结稿用两个有限计数的最终不等式表达猜想。阶乘自变量为互异正整数，半素数计数包括素数平方。",
+      "credit": "保罗·埃尔德什与罗纳德·L·格雷厄姆于 1976 年在印本第 353 页提出猜想。他们在定理 3 处理固定素因子 13，并说明论证适用于更大的固定素数。拉菲克·泽拉乌利亚将有限多个固定因子族求和，改进了六项类的计数下界。",
+      "motivation": "考察半素数作为最大阶乘自变量时，有多大比例必须用足六项。以同一上界内的全体半素数作为基数。",
+      "statement": "记 $S(n)$ 为不超过 $n$ 的半素数的个数，记 $A(n)$ 为其中属于 $F_5$ 的个数。是否对每个实数 $\\delta>0$ 都存在正整数 $N$，使所有整数 $n\\ge N$ 都满足 $A(n)<\\delta S(n)$？",
+      "title": "埃尔德什和格雷厄姆关于几乎所有半素数都无至多五项阶乘表示的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-000423-233E-ErdosGrahamAlmostAllSemiprimesAvoidFiveFactorials",
+  "review_scope": {
+    "boundary_cases": "F₁={1} 与 semiprime 互斥。平方半素数 p² 属于 F₂ 并各计一次。n<4 时 S(n)=0，最终量词可将 N 提高到 4。",
+    "correspondence": {
+      "conclusion": "对每个正实数 δ，存在正整数 N，所有整数 n≥N 都有 A(n)<δS(n)。分子是 [1,n] 内半素数与 F₅ 的交集，分母是同区间的全体半素数。",
+      "correspondence": "用严格递增的 Fin j 序列与原文有限集合互换，平方根取绝对值，原文可以有单项的唯一边界 m=1 在半素数定义域之外。利用 S(n) 在 n≥4 时为正，交叉相乘与相对密度零双向等价。",
+      "definitions": "第 338、341–342 页的 m(A)、F_k、D_k 与累积计数惯例映射到 Target.lean 第 6–15 行的 hasRep、inFk、count 和 semiprime。",
+      "hypotheses": "阶乘自变量来自 [1,m] 并互异，最大元素为 m，目标允许两项至五项，平方根可取非负整数。两个素因子可以相等。",
+      "reviewer": "site-review-OOlUkyuqn-l31qdGCfwyQ3-ifyL_T-2PNlK3FksbPo0",
+      "scope": "评审对象是第 353 页半素数猜想。第 353 页 Fact 14、表 1 和第 354 页首全体整数下界用于核清相邻问题的边界。",
+      "source_statement": "ErGr76 印本第 353 页第二段，PDF 第 17 页，原句为 “It seems certain that almost all products of two primes do not belong to F₅.”"
+    },
+    "dependencies": "核读了冻结稿、固定 Lean 声明及同版管理投影。原刊使用第 338、341–342、346–347、352–354 页，索引是已固定的 E374 快照，后续引文使用 Zenodo 21615280 v1.0。Lean 文本和摘要已核，形式化有效性留给正式验收。",
+    "domains": "a_i、m、j、两素因子和计数截点在 Lean 为自然数。平方根的整数与自然数表述等价，比例阈值 δ 为实数。",
+    "nonvacuity": "4 同时进入两种计数，527 进入分母和 D₆。Fact 7 含所有具有指定小素因子作为真因子的合数。固定因子族可以提供无穷多例子，结论仍量化所有充分大的 n 及整个半素数集合。",
+    "preparer": "site-publication-dfd1637ddb9910df5488832eeb882d06ea68b351",
+    "reviewer": "site-review-OOlUkyuqn-l31qdGCfwyQ3-ifyL_T-2PNlK3FksbPo0",
+    "source_sha256": "62da5abb4c358cc5a245edffb2d6c07502295732add17b371878e4c72efc7f4d",
+    "target_digest": "15644b449e6c5954337f923540ef0fe624fc163d4cca219e705126dfcf1e30c1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "On products of factorials, printed p. 353, sentence on products of two primes after the proof of Theorem 3.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham proved the fixed-cofactor result for 13 and stated the same argument applies to larger fixed primes. Rafik Zeraoulia explains how to sum finitely many fixed cofactors to improve the lower bound for the six-factor class.",
+    "revision": "dfd1637ddb9910df5488832eeb882d06ea68b351",
+    "sha256": "62da5abb4c358cc5a245edffb2d6c07502295732add17b371878e4c72efc7f4d"
+  },
+  "source_digest": "62da5abb4c358cc5a245edffb2d6c07502295732add17b371878e4c72efc7f4d",
+  "sources": {
+    "README.md": {
+      "sha256": "62da5abb4c358cc5a245edffb2d6c07502295732add17b371878e4c72efc7f4d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let inFk (k m : ℕ) : Prop := ∃ j : ℕ, j ≤ k ∧ hasRep m j\n  let count (P : ℕ → Prop) (n : ℕ) : ℕ := ((Finset.Icc 1 n).filter P).card\n  let semiprime (m : ℕ) : Prop := ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ m = p * q\n  exact ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (count (fun m => semiprime m ∧ inFk 5 m) n : ℝ) <\n      δ * (count semiprime n : ℝ)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "15644b449e6c5954337f923540ef0fe624fc163d4cca219e705126dfcf1e30c1"
+  },
+  "target_id": "proposition"
+}
